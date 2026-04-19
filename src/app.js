@@ -17,4 +17,15 @@ app.use('/api/auth',authRoute);
 app.use('/api/music',musicRoute);
 
 
+//Handling unhandled routes
+
+app.all('*',(req,res)=>{
+    res.status(404).json({
+        success:false,
+        message:`Page not found on ${req.originalUrl}`,
+
+    });
+});
+
+
 module.exports=app;
